@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Aditi Talk · Pink MacBook Edition</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<div class="floating-cat"><i class="fas fa-cat"></i></div>
+<div class="floating-cat"><i class="fas fa-cat"></i> </div>
+
+<div class="wrapper">
+  <div class="mac-top-bar">
+    <div class="logo-area">
+      <i class="fas fa-heart"></i>
+      <h1>Aditi Talk</h1>
+    </div>
+    <div class="mac-buttons">
+      <div class="mac-btn red"></div>
+      <div class="mac-btn yellow"></div>
+      <div class="mac-btn green"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="gpt"><i class="fas fa-comment-dots"></i> GPT Chat</div>
+    <div class="tab" data-tab="Aditi"><i class="fas fa-feather-alt"></i> Aditi Voice</div>
+    <div class="tab" data-tab="textq"><i class="fas fa-file-alt"></i> Text Q</div>
+    <div class="tab" data-tab="imageq"><i class="fas fa-image"></i> Image Q (OCR)</div>
+  </div>
+
+  <!-- GPT CHAT -->
+  <div id="gptSection" class="section active">
+    <div class="glass-card">
+      <div class="chat-header">
+        <div class="avatar-icon"><i class="fas fa-microchip"></i></div>
+        <div class="header-text">
+          <h2>GPT-3.5 Turbo</h2>
+          <p>live API • CORS proxy enabled • works now!</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="gptMessages">
+        <div class="message bot">
+          <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+          <div class="bubble"> Hey! GPT API is fixed. Ask me any JEE question – I'll answer in seconds.</div>
+        </div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="gptInput" placeholder="e.g., Explain Newton's second law..." />
+        <button id="gptSendBtn" class="btn-send"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aditi VOICE -->
+  <div id="AditiSection" class="section">
+    <div class="glass-card">
+      <div class="chat-header">
+        <div class="avatar-icon"><i class="fas fa-feather-alt"></i></div>
+        <div class="header-text">
+          <h2>Aditi Voice Tutor</h2>
+          <p>speaks back · no internet needed</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="AditiMessages">
+        <div class="message bot">
+          <div class="msg-avatar"><i class="fas fa-graduation-cap"></i></div>
+          <div class="bubble"> Hii! I'm Aditi. Ask me Physics, Chemistry, Maths, or strategy — I'll answer with my voice!</div>
+        </div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="AditiInput" placeholder="e.g., Integration by parts..." />
+        <button id="AditiSendBtn" class="btn-send"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+      <div style="padding: 12px 20px;">
+        <span class="chip" data-msg="Newton's second law explanation"> Newton's law</span>
+        <span class="chip" data-msg="Chemical bonding and VSEPR theory"> Bonding</span>
+        <span class="chip" data-msg="Integration by parts step by step"> Integration</span>
+        <span class="chip" data-msg="JEE 2026 complete study plan"> Strategy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEXT QUESTION -->
+  <div id="textqSection" class="section">
+    <div class="glass-card">
+      <div class="chat-header">
+        <div class="avatar-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="header-text">
+          <h2>Text Question Solver</h2>
+          <p>upload .txt or paste  GPT solves</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="textMessages" style="height: 340px;">
+        <div class="message bot">
+          <div class="msg-avatar"><i class="fas fa-cloud-upload-alt"></i></div>
+          <div class="bubble"> Upload a .txt file or paste your question. I'll send it to GPT for a solution.</div>
+        </div>
+      </div>
+      <div class="upload-area">
+        <label class="file-label" for="textFileInput"><i class="fas fa-upload"></i> Upload .txt</label>
+        <input type="file" id="textFileInput" accept=".txt, .text/plain">
+        <span class="status" id="textStatus"> no file</span>
+        <button id="clearTextBtn" class="btn-send" style="padding: 0 20px;">Clear</button>
+      </div>
+      <div class="input-area">
+        <textarea id="textQuestion" rows="2" placeholder="Or paste your question here..."></textarea>
+        <button id="solveTextBtn" class="btn-send"><i class="fas fa-magic"></i> Solve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE QUESTION + OCR -->
+  <div id="imageqSection" class="section">
+    <div class="glass-card">
+      <div class="chat-header">
+        <div class="avatar-icon"><i class="fas fa-image"></i></div>
+        <div class="header-text">
+          <h2>Image Question (OCR)</h2>
+          <p>upload a picture  extract text  GPT solves</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="imageMessages" style="height: 340px;">
+        <div class="message bot">
+          <div class="msg-avatar"><i class="fas fa-camera"></i></div>
+          <div class="bubble"> Upload a clear image (JPG/PNG). I'll use OCR and then ask GPT.</div>
+        </div>
+      </div>
+      <div class="upload-area">
+        <label class="image-label" for="imageFileInput"><i class="fas fa-image"></i> Choose Image</label>
+        <input type="file" id="imageFileInput" accept="image/jpeg, image/png, image/jpg">
+        <span class="status" id="imageStatus"> no image</span>
+        <button id="clearImageBtn" class="btn-send" style="padding: 0 20px;">Clear</button>
+      </div>
+      <div id="imagePreview" style="text-align: center; margin: 8px;"></div>
+      <div class="input-area">
+        <button id="solveImageBtn" class="btn-send" style="width: 100%;"><i class="fas fa-robot"></i> OCR & Solve</button>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><i class="fas fa-check-circle"></i> GPT API fixed with reliable proxy • audio clicks • pink MacBook design • cat animation </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
